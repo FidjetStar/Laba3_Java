@@ -1,5 +1,4 @@
 package ru.riskov.students;
-
 import java.util.ArrayList;
 
 public class range_grades {

@@ -9,12 +9,12 @@ public class PhoneDirectory {
     private Map<String, String> contacts; // ключ имя значение телефон
 
     public PhoneDirectory() {
-        this.contacts = new HashMap<>();
+        this.contacts = new HashMap<>(); // имя уникальное значение
     }
     // Если имя уже есть — старый телефон заменяется и возвращается.
     // Если имени не было — возвращается null.
     public String addContact(String phone, String name) {
-        return contacts.put(name, phone);
+        return contacts.put(name, phone); // Если добавляемое имя уже есть в списке, то имеющийся телефон заменяется на новый, и затем старый телефон возвращается из метода
     }
 
     // Удаляет всю пару и возвращает удаленный телефон
@@ -29,12 +29,12 @@ public class PhoneDirectory {
 
     // Есть ли конкретный телефон (ищем по значениям)
     public boolean containsPhone(String phone) {
-        return contacts.containsValue(phone);
+        return contacts.containsValue(phone); // проверяет есть ли телефон
     }
 
     // Есть ли конкретное имя (ищем по ключам)
     public boolean containsName(String name) {
-        return contacts.containsKey(name);
+        return contacts.containsKey(name); // проверяет есть ли имя
     }
 
     // Текущее количество контактов
@@ -45,7 +45,7 @@ public class PhoneDirectory {
     // Все пары в виде строк "телефон - имя"
     public String[] getAllPairs() {
         List<String> result = new ArrayList<>();
-        for (Map.Entry<String, String> entry : contacts.entrySet()) {
+        for (Map.Entry<String, String> entry : contacts.entrySet()) { // Внутри Entry хранятся два элемента: Key (имя) и Value (телефон).
             result.add(entry.getValue() + " - " + entry.getKey());
         }
         return result.toArray(new String[0]);

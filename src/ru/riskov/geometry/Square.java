@@ -31,8 +31,8 @@ public class Square extends Figure {
     public Polyline getPolyline() {
         Point2D p1 = topLeft; // левый верхний
         Point2D p2 = new Point2D(topLeft.getX() + side, topLeft.getY()); // правый верхний
-        Point2D p3 = new Point2D(topLeft.getX() + side, topLeft.getY() + side); // правый нижний
-        Point2D p4 = new Point2D(topLeft.getX(), topLeft.getY() + side); // левый нижний
+        Point2D p3 = new Point2D(topLeft.getX() + side, topLeft.getY() - side); // правый нижний
+        Point2D p4 = new Point2D(topLeft.getX(), topLeft.getY() - side); // левый нижний
 
         return new Polyline(p1, p2, p3, p4);
     }

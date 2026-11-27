@@ -1,8 +1,10 @@
 package ru.riskov.geometry;
+import java.util.Objects;
 
-public class Point2D_equals {
-    private double x;
-    private double y;
+
+public class Point2D_equals implements Cloneable { // интерфейс чтобы могли клонировать явное разрешение
+    double x;
+    double y;
 
     public Point2D_equals(double x, double y) {
         this.x = x;
@@ -21,9 +23,22 @@ public class Point2D_equals {
 
     @Override
     public boolean equals(Object obj) {
-        if (this == obj) return true; // this этот объект для которого вызывалс метод obj тот который передали
-        if (obj == null || getClass() != obj.getClass()) return false; // проверяем одинаковостт типов
-        Point2D_equals other = (Point2D_equals) obj; // приводим тип  чтобы смочь достать координаты
+        if (this == obj) return true; // this это объект для которого вызывается метод, obj тот который мы передаем
+        if (obj == null || getClass() != obj.getClass()) return false; // проверка на одинаковость типов
+        Point2D_equals other = (Point2D_equals) obj; // приводим тип чтобы взять после координаты
         return this.x == other.x && this.y == other.y;
+    }
+
+    // Переопределение метода клонирования из класса Object
+    @Override
+    public Point2D_equals clone() { // Переопределяем метод clone(), который унаследован от Object.
+        // в классе Object он объявлен как protected
+        try {
+            // super.clone() создает поверхностную копию объекта
+            return (Point2D_equals) super.clone(); // метод super.clone() возвращает тип Object. Мы приводим его к нашей точке, чтобы метод возвращал именно Point2D_equals
+        }
+        catch (CloneNotSupportedException e) {
+            throw new RuntimeException("Клонирование не поддерживается", e);
+        }
     }
 }

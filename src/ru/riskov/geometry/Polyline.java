@@ -1,5 +1,4 @@
 package ru.riskov.geometry;
-
 import java.util.ArrayList;
 import java.util.List;
 
